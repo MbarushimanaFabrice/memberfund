@@ -1,0 +1,21 @@
+name: docker
+
+# Checks that the production Compose files are valid and that both images build.
+on:
+  push:
+    paths-ignore: ["**.md"]
+  pull_request:
+    paths-ignore: ["**.md"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate Compose files
+        run: |
+          cp .env.production.example .env
+          docker compose -f docker-compose.yml -f docker-compose.prod.yml config --quiet
+          docker compose config --quiet
+      - name: Build production images
+        run: docker compose -f docker-compose.yml -f docker-compose.prod.yml build api web

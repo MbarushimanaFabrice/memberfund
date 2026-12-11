@@ -1,0 +1,12 @@
+node_modules
+.output
+.vite
+.tanstack
+.nitro
+dist
+.env
+.env.*
+!.env.example
+*.local
+*.log
+.git
